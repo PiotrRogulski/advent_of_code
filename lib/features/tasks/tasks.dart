@@ -158,6 +158,7 @@ const allYears = {
     11: Y2025D11(),
     12: Y2025D12(),
   }),
+  2026: YearData(count: 12, {}),
 };
 
 const visualizers = {
