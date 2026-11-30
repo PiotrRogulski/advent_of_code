@@ -76,8 +76,8 @@ class const Y2023D19() extends DayData<_I> {
                               [final cond, final target] => _Condition(
                                 pred: .new(
                                   variable: cond[0],
-                                  op: _Op.fromSymbol(cond[1]),
-                                  value: int.parse(cond.substring(2)),
+                                  op: .fromSymbol(cond[1]),
+                                  value: .parse(cond.substring(2)),
                                 ),
                                 target: target,
                               ),

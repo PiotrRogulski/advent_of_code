@@ -61,6 +61,6 @@ class const _P2() extends PartImplementation<_I, _O> {
 extension on String {
   int get rotation => switch (characters.first) {
     'L' => -int.parse(substring(1)),
-    _ => int.parse(substring(1)),
+    _ => .parse(substring(1)),
   };
 }

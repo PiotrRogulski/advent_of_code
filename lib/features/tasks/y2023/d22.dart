@@ -77,7 +77,7 @@ class const Y2023D22() extends DayData<_I> {
           while (true) {
             var canMoveDown = true;
 
-            brick = _Brick(
+            brick = .new(
               from: brick.from.apply((c) => .new(x: c.x, y: c.y, z: c.z - 1)),
               to: brick.to.apply((c) => .new(x: c.x, y: c.y, z: c.z - 1)),
               supports: brick.supports,

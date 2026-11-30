@@ -23,7 +23,7 @@ class const Y2023D4() extends DayData<_I> {
   );
 
   @override
-  _I parseInput(String rawData) => ListInput(
+  _I parseInput(String rawData) => .new(
     rawData
         .split('\n')
         .map(_cardRegex.firstMatch)

@@ -25,10 +25,7 @@ class const AocApp({super.key}) extends StatelessWidget {
               themeMode: themeMode,
               theme: AocTheme.light(useSystemTheme ? lightDynamic : null),
               darkTheme: AocTheme.dark(useSystemTheme ? darkDynamic : null),
-              localizationsDelegates: const [
-                ...AppLocalizations.localizationsDelegates,
-                ...GlobalMaterialLocalizations.delegates,
-              ],
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               locale: locale.locale,
               routerConfig: router,

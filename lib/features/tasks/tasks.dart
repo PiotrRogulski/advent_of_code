@@ -160,7 +160,7 @@ const allYears = {
   }),
 };
 
-const visualizers = <int, Map<int, DayVisualizer>>{
+const visualizers = {
   2025: {1: y2025D1Visualizer, 4: y2025D4Visualizer, 10: y2025D10Visualizer},
 };
 

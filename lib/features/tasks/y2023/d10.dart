@@ -79,7 +79,7 @@ class const _P2() extends PartImplementation<_I, _O> {
 
       count += countInRow;
     }
-    return NumericOutput(count);
+    return .new(count);
   }
 }
 

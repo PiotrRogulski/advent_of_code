@@ -17,7 +17,7 @@ class const Y2022D10() extends DayData<_I> {
         .split('\n')
         .map(
           (l) => switch (l.split(' ')) {
-            ['addx', final x] => AddX(int.parse(x)),
+            ['addx', final x] => AddX(.parse(x)),
             ['noop'] => const Noop(),
             _ => throw UnimplementedError(),
           },

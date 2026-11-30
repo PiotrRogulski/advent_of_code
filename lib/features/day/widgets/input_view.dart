@@ -57,7 +57,7 @@ class const DayInputView({
             ),
             MatrixInput(:final matrix) => _MatrixData(matrix: matrix),
             ObjectInput(:final toRichString) => _TextData(
-              TextSpan(text: toRichString()),
+              .new(text: toRichString()),
             ),
           },
         ),

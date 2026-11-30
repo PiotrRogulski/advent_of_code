@@ -27,12 +27,7 @@ class const _P1() extends PartImplementation<_I, _O> {
   @override
   _O runInternal(_I inputData) => .new(
     inputData.values
-        .map(
-          (line) => line
-              .combinations(2, repetitions: false)
-              .map((e) => 10 * e[0] + e[1])
-              .max,
-        )
+        .map((line) => line.combinations(2).map((e) => 10 * e[0] + e[1]).max)
         .sum,
   );
 }

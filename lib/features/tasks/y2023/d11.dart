@@ -59,7 +59,7 @@ NumericOutput<int> _run(_I inputData, {required int dilation}) {
 
   final galaxyIndexes = matrix.cells.where((c) => c.value == .galaxy).toList();
 
-  return NumericOutput(
+  return .new(
     galaxyIndexes.combinations(2).map((p) {
       final [from, to] = p;
       final rowBounds = [from.index.row, to.index.row]..sort();

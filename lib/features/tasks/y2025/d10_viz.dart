@@ -9,6 +9,7 @@ import 'package:advent_of_code/design_system/widgets/blur.dart';
 import 'package:advent_of_code/design_system/widgets/icon.dart';
 import 'package:advent_of_code/design_system/widgets/text.dart';
 import 'package:advent_of_code/features/part/part_input.dart';
+import 'package:advent_of_code/features/tasks/y2025/d10.dart';
 import 'package:advent_of_code/features/years/models/advent_structure.dart';
 import 'package:flutter/foundation.dart';
 import 'package:leancode_hooks/leancode_hooks.dart';
@@ -16,12 +17,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:more/more.dart' hide IndexedIterableExtension;
 import 'package:z3/z3.dart';
 
-class const _Machine({
-  required final ({String diagram, int bits}) target,
-  required final List<({List<int> ids, int mask})> buttons,
-  required final List<int> joltageRequirements,
-});
-typedef _I = ListInput<_Machine>;
+typedef _I = ListInput<Machine>;
 
 const y2025D10Visualizer = DayVisualizer<_I>(
   parts: {1: .new(_Part1.new), 2: .new(_Part2.new)},
@@ -48,10 +44,10 @@ class const _Part2(final _I input) extends StatelessWidget {
 }
 
 class const _MachineSwitcher({
-  required final List<_Machine> machines,
+  required final List<Machine> machines,
   required final Widget Function({
     required int index,
-    required _Machine machine,
+    required Machine machine,
     required VoidCallback goToNext,
   })
   builder,
@@ -93,7 +89,7 @@ class const _MachineSwitcher({
 
 class const _MachineIndicatorLightSimulation({
   required final int index,
-  required final _Machine machine,
+  required final Machine machine,
   required final VoidCallback goToNext,
 }) extends HookWidget {
   @override
@@ -119,11 +115,11 @@ class const _MachineIndicatorLightSimulation({
 
       () async {
         if (index == 0) {
-          await Future<void>.delayed(const .new(milliseconds: 300));
+          await Future.pause(const .new(milliseconds: 300));
         }
 
         for (final (i, button) in targetButtons) {
-          await Future<void>.delayed(const .new(milliseconds: 500));
+          await Future.pause(const .new(milliseconds: 500));
           if (canceled) {
             return;
           }
@@ -132,7 +128,7 @@ class const _MachineIndicatorLightSimulation({
           activeLightsMask.value ^= button.mask;
         }
 
-        await Future<void>.delayed(const .new(milliseconds: 500));
+        await Future.pause(const .new(milliseconds: 500));
         if (!canceled) {
           goToNext();
         }
@@ -156,7 +152,7 @@ class const _MachineIndicatorLightSimulation({
 
 class const _MachineView({
   required final int index,
-  required final _Machine machine,
+  required final Machine machine,
   required final Widget Function(int index) buttonBuilder,
   required final Widget Function(int index) topRowBuilder,
   required final Widget Function(int index) bottomRowBuilder,
@@ -325,10 +321,10 @@ class const _MachineButton({required final bool isPressed})
 
 class const _MachineJoltageSimulation({
   required final int index,
-  required final _Machine machine,
+  required final Machine machine,
   required final VoidCallback goToNext,
 }) extends HookWidget {
-  static List<int> _calculateCounts(_Machine machine) {
+  static List<int> _calculateCounts(Machine machine) {
     setupZ3();
 
     final opt = optimize();
@@ -382,7 +378,7 @@ class const _MachineJoltageSimulation({
 
       () async {
         if (index == 0) {
-          await Future<void>.delayed(const .new(milliseconds: 300));
+          await Future.pause(const .new(milliseconds: 300));
         }
 
         for (final (i, button) in machine.buttons.indexed) {
@@ -392,7 +388,7 @@ class const _MachineJoltageSimulation({
           }
 
           for (final _ in 0.to(count)) {
-            await Future<void>.delayed(const .new(milliseconds: 500));
+            await Future.pause(const .new(milliseconds: 500));
             if (canceled) {
               return;
             }
@@ -408,7 +404,7 @@ class const _MachineJoltageSimulation({
           }
         }
 
-        await Future<void>.delayed(const .new(milliseconds: 800));
+        await Future.pause(const .new(milliseconds: 800));
         if (!canceled) {
           goToNext();
         }
@@ -477,7 +473,7 @@ class _MachineCounter extends HookWidget {
           ),
         ),
         shadows: [
-          BoxShadow(
+          .new(
             blurRadius: AocUnit.medium * emphasisProgress,
             color: theme.colorScheme.primary.withValues(
               alpha: emphasisProgress,

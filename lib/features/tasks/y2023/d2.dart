@@ -30,7 +30,7 @@ class const Y2023D2() extends DayData<_I> {
   );
 
   @override
-  _I parseInput(String rawData) => ListInput(
+  _I parseInput(String rawData) => .new(
     rawData
         .split('\n')
         .map(_gameRegex.firstMatch)

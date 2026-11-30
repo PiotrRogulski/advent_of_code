@@ -54,7 +54,7 @@ class const Y2022D5() extends DayData<_I> {
                 .nonNulls
                 .map(
                   (m) => _Move(
-                    quantity: int.parse(m.namedGroup('quantity')!),
+                    quantity: .parse(m.namedGroup('quantity')!),
                     from: int.parse(m.namedGroup('from')!) - 1,
                     to: int.parse(m.namedGroup('to')!) - 1,
                   ),

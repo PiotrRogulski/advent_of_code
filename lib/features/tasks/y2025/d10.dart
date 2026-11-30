@@ -10,13 +10,13 @@ import 'package:more/collection.dart' hide IndexedIterableExtension;
 import 'package:more/comparator.dart';
 import 'package:z3/z3.dart';
 
-class const _Machine({
+class const Machine({
   required final ({String diagram, int bits}) target,
   required final List<({List<int> ids, int mask})> buttons,
   required final List<int> joltageRequirements,
 });
 
-typedef _I = ListInput<_Machine>;
+typedef _I = ListInput<Machine>;
 typedef _O = NumericOutput<int>;
 
 class const Y2025D10() extends DayData<_I> {
@@ -30,7 +30,7 @@ class const Y2025D10() extends DayData<_I> {
           (l) => l
               .split(' ')
               .apply(
-                (p) => _Machine(
+                (p) => Machine(
                   target: p.first
                       .removePrefix('[')
                       .removeSuffix(']')
@@ -102,7 +102,7 @@ class const _P2() extends PartImplementation<_I, _O> {
   @override
   _O runInternal(_I inputData) => .new(inputData.values.map(_solve).sum);
 
-  int _solve(_Machine machine) {
+  int _solve(Machine machine) {
     setupZ3();
 
     final opt = optimize();

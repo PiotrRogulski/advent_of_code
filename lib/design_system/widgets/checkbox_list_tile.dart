@@ -1,5 +1,4 @@
 import 'package:advent_of_code/design_system/dynamic_weight.dart';
-import 'package:advent_of_code/design_system/padding.dart';
 import 'package:advent_of_code/design_system/widgets/list_tile.dart';
 import 'package:advent_of_code/design_system/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,7 +22,7 @@ class const AocCheckboxListTile({
           visualDensity: .compact,
         ),
         onTap: () => onChanged(!value),
-        contentPadding: const AocEdgeInsets.symmetric(horizontal: .large),
+        contentPadding: const .symmetric(horizontal: .large),
       ),
     );
   }

@@ -46,7 +46,7 @@ _O _run(_I inputData, int ropeLength) => .new(
       .expand((element) => List.filled(element.count, element.move))
       .fold(
         _StepAccumulator(
-          rope: List.filled(ropeLength, _origin),
+          rope: .filled(ropeLength, _origin),
           tailHistory: {_origin},
         ),
         _performMove,

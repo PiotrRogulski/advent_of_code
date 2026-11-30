@@ -3,6 +3,8 @@ include: package:leancode_lint/analysis_options.yaml
 plugins:
   aoc_lint:
     path: tools/aoc_lint
+    diagnostics:
+      prefer_dot_shorthand: true
 
 analyzer:
   exclude:

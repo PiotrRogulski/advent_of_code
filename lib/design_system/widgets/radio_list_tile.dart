@@ -1,6 +1,5 @@
 import 'package:advent_of_code/design_system/border.dart';
 import 'package:advent_of_code/design_system/dynamic_weight.dart';
-import 'package:advent_of_code/design_system/padding.dart';
 import 'package:advent_of_code/design_system/widgets/list_tile.dart';
 import 'package:advent_of_code/design_system/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +32,7 @@ class const AocRadioListTile<T>({
           tileColor: group?.groupValue == value
               ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5)
               : null,
-          contentPadding: const AocEdgeInsets.symmetric(
+          contentPadding: const .symmetric(
             horizontal: .medium,
             vertical: .small,
           ),

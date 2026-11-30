@@ -40,7 +40,7 @@ class const _Part1And2(final _I input) extends HookWidget {
       var canceled = false;
 
       () async {
-        await Future<void>.delayed(const .new(milliseconds: 1000));
+        await Future.pause(const .new(milliseconds: 1000));
 
         while (true) {
           final current = input.values[itemIndex.value];
