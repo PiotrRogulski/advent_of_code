@@ -74,6 +74,7 @@ import 'package:advent_of_code/features/tasks/y2025/d6.dart';
 import 'package:advent_of_code/features/tasks/y2025/d7.dart';
 import 'package:advent_of_code/features/tasks/y2025/d8.dart';
 import 'package:advent_of_code/features/tasks/y2025/d9.dart';
+import 'package:advent_of_code/features/tasks/y2026/d1.dart';
 import 'package:advent_of_code/features/years/models/advent_structure.dart';
 
 const allYears = {
@@ -158,7 +159,7 @@ const allYears = {
     11: Y2025D11(),
     12: Y2025D12(),
   }),
-  2026: YearData(count: 12, {}),
+  2026: YearData(count: 12, {1: Y2026D1()}),
 };
 
 const visualizers = {
