@@ -80,6 +80,7 @@ import 'package:advent_of_code/features/tasks/y2026/d3.dart';
 import 'package:advent_of_code/features/tasks/y2026/d4.dart';
 import 'package:advent_of_code/features/tasks/y2026/d5.dart';
 import 'package:advent_of_code/features/tasks/y2026/d6.dart';
+import 'package:advent_of_code/features/tasks/y2026/d7.dart';
 import 'package:advent_of_code/features/years/models/advent_structure.dart';
 
 const allYears = {
@@ -171,6 +172,7 @@ const allYears = {
     4: Y2026D4(),
     5: Y2026D5(),
     6: Y2026D6(),
+    7: Y2026D7(),
   }),
 };
 
