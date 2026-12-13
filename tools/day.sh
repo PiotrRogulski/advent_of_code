@@ -41,12 +41,12 @@ if [ -z "${AOC_COOKIE:-}" ]; then
 fi
 
 if [ $# -ne 2 ]; then
-  YEAR=$(date +%Y)
   DAY=$(date +%-d)
+  YEAR=$(date +%Y)
 fi
 
-YEAR=${1:-$YEAR}
-DAY=${2:-$DAY}
+DAY=${1:-$DAY}
+YEAR=${2:-$YEAR}
 
 info "Fetching day $DAY of year $YEAR"
 

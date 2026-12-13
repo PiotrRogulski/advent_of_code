@@ -56,14 +56,16 @@ class const PartStatus({
           Column(
             children: switch (runs) {
               [] => [
-                AocListTile(
-                  title: AocText(s.day_part_notRun),
-                  subtitle: AocText(s.day_part_notRunSubtitle),
-                  contentPadding: const .symmetric(horizontal: .medium),
-                  trailing: AocIconButton(
-                    onPressed: () => store.run(data),
-                    icon: .playCircle,
-                    iconSize: .xlarge,
+                DynamicWeight(
+                  child: AocListTile(
+                    title: AocText(s.day_part_notRun),
+                    subtitle: AocText(s.day_part_notRunSubtitle),
+                    contentPadding: const .symmetric(horizontal: .medium),
+                    trailing: AocIconButton(
+                      onPressed: () => store.run(data),
+                      icon: .playCircle,
+                      iconSize: .xlarge,
+                    ),
                   ),
                 ),
               ],
@@ -102,21 +104,21 @@ class const _RunInfoTile({
     final s = context.l10n;
     final colors = Theme.of(context).colorScheme;
 
-    return switch (run.error) {
-      null => SelectionArea(
-        child: AocListTile(
-          title: AocText(switch (run.data) {
-            StringOutput(:final value) => value,
-            NumericOutput(:final value) => value.toString(),
-            null => s.day_part_noOutput,
-          }, monospaced: true),
-          subtitle: AocText(run.runDuration.toString()),
-          contentPadding: const .symmetric(horizontal: .medium),
-          trailing: trailing,
+    return DynamicWeight(
+      child: switch (run.error) {
+        null => SelectionArea(
+          child: AocListTile(
+            title: AocText(switch (run.data) {
+              StringOutput(:final value) => value,
+              NumericOutput(:final value) => value.toString(),
+              null => s.day_part_noOutput,
+            }, monospaced: true),
+            subtitle: AocText(run.runDuration.toString()),
+            contentPadding: const .symmetric(horizontal: .medium),
+            trailing: trailing,
+          ),
         ),
-      ),
-      (:final error, :final stackTrace) => DynamicWeight(
-        child: AocListTile(
+        (:final error, :final stackTrace) => AocListTile(
           onTap: () {
             ErrorStackTraceDialog.show(
               context,
@@ -130,7 +132,7 @@ class const _RunInfoTile({
           contentPadding: const .symmetric(horizontal: .medium),
           trailing: trailing,
         ),
-      ),
-    };
+      },
+    );
   }
 }
