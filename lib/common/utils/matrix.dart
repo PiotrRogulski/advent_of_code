@@ -81,6 +81,9 @@ class Matrix<T>.fromList(final List<List<T>> _values) with Equatable {
 
   Matrix<T> copy() => .fromList(_values.map((e) => e.toList()).toList());
 
+  Matrix<R> map<R>(R Function(T value) f) =>
+      .fromList([for (final row in _values) row.map(f).toList()]);
+
   Iterable<MatrixCell<T>> neighborsOf(int row, int column) =>
       neighborsOfIndex(.new(row: row, column: column));
 
