@@ -76,6 +76,7 @@ import 'package:advent_of_code/features/tasks/y2025/d8.dart';
 import 'package:advent_of_code/features/tasks/y2025/d9.dart';
 import 'package:advent_of_code/features/tasks/y2026/d1.dart';
 import 'package:advent_of_code/features/tasks/y2026/d10.dart';
+import 'package:advent_of_code/features/tasks/y2026/d11.dart';
 import 'package:advent_of_code/features/tasks/y2026/d2.dart';
 import 'package:advent_of_code/features/tasks/y2026/d3.dart';
 import 'package:advent_of_code/features/tasks/y2026/d4.dart';
@@ -179,6 +180,7 @@ const allYears = {
     8: Y2026D8(),
     9: Y2026D9(),
     10: Y2026D10(),
+    11: Y2026D11(),
   }),
 };
 
